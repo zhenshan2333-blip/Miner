@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d13">
-<meta name="description" content="挖矿放置：竖屏像素风挂机挖矿小游戏，本地存档，可导出导入。">
+<meta name="description" content="挖矿放置：竖屏像素风挂机挖矿小游戏，属性、矿区、本地存档与导出。">
 <title>挖矿放置 · Miner Idle</title>
 <style>
 :root{
@@ -58,26 +58,7 @@ header{padding:4px 2px 10px}
   box-shadow:4px 4px 0 var(--shadow);padding:10px;margin:10px 0;
 }
 .panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:bold;letter-spacing:1px}
-.panel-title span:last-child{color:var(--muted);font-size:11px;font-weight:normal;letter-spacing:0}
-.mine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-.tile{
-  aspect-ratio:1.25/1;background:#202735;border:2px solid #090b10;
-  box-shadow:inset 0 0 0 2px #2e384b,inset 0 -6px 0 #121722;
-  position:relative;overflow:hidden;
-}
-.tile::before{
-  content:"";position:absolute;left:50%;top:50%;width:42%;height:42%;
-  transform:translate(-50%,-50%);
-  background:var(--ore,#66738c);
-  box-shadow:3px 3px 0 #090b10, inset -3px -3px 0 rgba(0,0,0,.28);
-}
-.mine-grid.digging .tile::before{animation:dig .18s steps(2,end) infinite}
-.mine-grid.digging .tile:nth-child(2n)::before{animation-delay:.06s}
-.mine-grid.digging .tile:nth-child(3n)::before{animation-delay:.1s}
-@keyframes dig{50%{transform:translate(-50%,-50%) translate(2px,2px)}}
-.progress{height:10px;background:#090b10;border:2px solid var(--border);margin:8px 0;padding:1px}
-.progress i{display:block;height:100%;width:0;background:var(--green);transition:width .18s steps(4,end)}
-.mine-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:8px}
+.panel-title span:last-child{color:var(--muted);font-size:11px;font-weight:normal;letter-spacing:0;text-align:right}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .actions>button,.file-btn{flex:1 1 120px}
 button,.file-btn{
@@ -96,6 +77,45 @@ button.danger{background:#3a2022;border-color:#8f4d4d;color:#ffd9d6}
 button.wide{width:100%;margin-top:7px}
 .file-btn{position:relative;overflow:hidden}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.xpbar{height:10px;background:#090b10;border:2px solid var(--border);margin:6px 0;padding:1px}
+.xpbar i{display:block;height:100%;width:0;background:var(--green);transition:width .18s steps(4,end)}
+.level-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.level-line b{color:var(--text)}
+.free-points{display:flex;justify-content:space-between;gap:8px;margin:7px 0 4px;font-size:12px;color:var(--muted)}
+.free-points b{color:var(--gold)}
+.attr-list{display:grid;gap:5px}
+.attr-row{
+  display:grid;grid-template-columns:42px 38px 1fr 32px;align-items:center;gap:6px;
+  background:var(--panel-2);border:1px solid #2a3344;padding:4px 6px;min-height:34px;
+}
+.attr-name{color:var(--muted);font-size:12px}
+.attr-val{font-weight:bold;color:var(--text)}
+.attr-fx{color:var(--muted);font-size:10.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plus{width:30px;min-height:26px;padding:0;font-size:17px;box-shadow:2px 2px 0 var(--shadow)}
+.map-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.map-btn{
+  min-height:52px;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:6px 8px;font-size:12px;line-height:1.35;text-align:left;
+}
+.map-btn b{font-size:12px}
+.map-btn small{color:var(--muted);font-size:10px;font-weight:normal}
+.map-btn.active{border-color:var(--green);background:#1e493f;color:#d9fff5}
+.map-btn.active small{color:#a9e4d3}
+.map-btn.locked{opacity:.55}
+.pick-list,.lamp-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pick-btn,.lamp-btn{
+  min-height:62px;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:6px;font-size:11px;line-height:1.35;text-align:left;
+}
+.pick-btn b,.lamp-btn b{font-size:12px}
+.pick-btn small,.lamp-btn small{color:var(--muted);font-size:10px;font-weight:normal}
+.pick-btn.active,.lamp-btn.active{border-color:var(--green);background:#1e493f;color:#d9fff5}
+.pick-btn.active small,.lamp-btn.active small{color:#a9e4d3}
+.pick-btn.locked,.lamp-btn.locked{opacity:.55}
+.lamp-actions{display:flex;gap:7px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.lamp-actions>button{flex:1 1 130px}
+.mine-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:8px;flex-wrap:wrap}
+.mine-meta b{color:var(--text)}
 .inv-list{display:grid;gap:5px;min-height:42px}
 .inv-row{display:flex;align-items:center;gap:8px;padding:5px 7px;background:var(--panel-2);border:1px solid #2a3344}
 .inv-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,6 +146,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
   .brand h1{font-size:18px}
   .stat strong{font-size:13px}
   .actions>button,.file-btn{flex-basis:100%}
+  .attr-row{grid-template-columns:38px 34px 1fr 30px}
 }
 </style>
 </head>
@@ -141,17 +162,37 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     </div>
     <div class="stats">
       <div class="stat"><small>金币</small><strong id="statGold">0</strong></div>
-      <div class="stat"><small>深度</small><strong id="statDepth">B1</strong></div>
+      <div class="stat"><small>等级</small><strong id="statLevel">Lv.1</strong></div>
       <div class="stat"><small>镐子</small><strong id="statPick">Lv.0</strong></div>
     </div>
   </header>
 
   <main>
     <section class="panel">
-      <div class="panel-title"><span id="layerName">B1 浅层矿洞</span><span id="layerNeed">0 / 30</span></div>
-      <div class="mine-grid" id="mineGrid"></div>
-      <div class="progress"><i id="layerBar"></i></div>
-      <div class="mine-meta"><span id="mineSpeed">1.50 秒/次</span><span id="mineYield">每次 1 块</span></div>
+      <div class="panel-title"><span>矿工属性</span><span id="levelText">Lv.1</span></div>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <div class="level-line"><span>经验</span><b id="xpText">0 / 40</b></div>
+      <div class="free-points"><span>可分配点数</span><b id="freePoints">0</b></div>
+      <div class="attr-list">
+        <div class="attr-row"><span class="attr-name">力量</span><b class="attr-val" id="attrStrength">0</b><small class="attr-fx" id="fxStrength">产量 +0</small><button class="plus" type="button" data-attr="strength" aria-label="加力量">+</button></div>
+        <div class="attr-row"><span class="attr-name">智力</span><b class="attr-val" id="attrIntelligence">0</b><small class="attr-fx" id="fxIntelligence">经验 +0%</small><button class="plus" type="button" data-attr="intelligence" aria-label="加智力">+</button></div>
+        <div class="attr-row"><span class="attr-name">运气</span><b class="attr-val" id="attrLuck">0</b><small class="attr-fx" id="fxLuck">稀有 +0%</small><button class="plus" type="button" data-attr="luck" aria-label="加运气">+</button></div>
+        <div class="attr-row"><span class="attr-name">耐力</span><b class="attr-val" id="attrEndurance">0</b><small class="attr-fx" id="fxEndurance">速度 +0%</small><button class="plus" type="button" data-attr="endurance" aria-label="加耐力">+</button></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>矿区</span><span id="mapNow">B1 浅层矿洞</span></div>
+      <div class="map-list" id="mapList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span id="mineTitle">B1 浅层矿洞</span><span id="mineSpeed">1.50 秒/次</span></div>
+      <div class="mine-meta">
+        <span>产量 <b id="mineYield">1</b> 块/镐</span>
+        <span>稀有加成 <b id="mineLuck">0%</b></span>
+        <span>矿石 <b id="mineOres">煤 / 铜 / 铁</b></span>
+      </div>
       <div class="actions">
         <button id="mineBtn">挖矿</button>
         <button id="autoBtn" class="secondary">自动挖矿：关</button>
@@ -168,9 +209,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     </section>
 
     <section class="panel">
-      <div class="panel-title"><span>升级</span><span id="upgradeInfo"></span></div>
+      <div class="panel-title"><span>镐子</span><span id="pickInfo">木镐</span></div>
+      <div class="pick-list" id="pickList"></div>
       <button id="upgradeBtn" class="wide">升级镐子</button>
-      <button id="depthBtn" class="wide secondary">下潜</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>矿灯</span><span id="lampInfo">油灯</span></div>
+      <div class="lamp-list" id="lampList"></div>
+      <div class="actions">
+        <button id="refillBtn" class="secondary">补充灯油</button>
+        <label class="check"><input id="autoRefill" type="checkbox"> 自动补充</label>
+      </div>
     </section>
 
     <section class="panel">
@@ -193,25 +243,38 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
   'use strict';
 
   const SAVE_KEY = 'miner-idle-save-v1';
-  const SAVE_VERSION = 1;
+  const SAVE_VERSION = 3;
   const OFFLINE_CAP_MS = 8 * 3600 * 1000;
   const OFFLINE_MAX_MINES = 20000;
+  const ATTRS = ['strength', 'intelligence', 'luck', 'endurance'];
 
   const ORES = {
-    coal:    { name: '煤',   value: 2,   color: '#5c6270' },
-    copper:  { name: '铜',   value: 5,   color: '#b87333' },
-    iron:    { name: '铁',   value: 14,  color: '#9aa4b2' },
-    silver:  { name: '银',   value: 45,  color: '#d8e2ea' },
-    gold:    { name: '金',   value: 140, color: '#f2c14e' },
-    crystal: { name: '晶',   value: 420, color: '#6ee7ff' }
+    coal:    { name: '煤',   value: 2,   xp: 1,   color: '#5c6270', sens: 0.10 },
+    copper:  { name: '铜',   value: 5,   xp: 3,   color: '#b87333', sens: 0.30 },
+    iron:    { name: '铁',   value: 14,  xp: 8,   color: '#9aa4b2', sens: 0.60 },
+    silver:  { name: '银',   value: 45,  xp: 20,  color: '#d8e2ea', sens: 1.00 },
+    gold:    { name: '金',   value: 140, xp: 50,  color: '#f2c14e', sens: 1.40 },
+    crystal: { name: '晶',   value: 420, xp: 120, color: '#6ee7ff', sens: 1.80 }
   };
 
-  const LAYERS = [
-    { name: 'B1 浅层矿洞', need: 30,   pool: [['coal', 55], ['copper', 30], ['iron', 15]] },
-    { name: 'B2 铁脉层',   need: 120,  pool: [['coal', 25], ['copper', 35], ['iron', 30], ['silver', 10]] },
-    { name: 'B3 银脉层',   need: 400,  pool: [['copper', 15], ['iron', 40], ['silver', 35], ['gold', 10]] },
-    { name: 'B4 金脉层',   need: 1200, pool: [['iron', 25], ['silver', 40], ['gold', 30], ['crystal', 5]] },
-    { name: 'B5 晶簇洞',   need: 3000, pool: [['silver', 20], ['gold', 45], ['crystal', 35]] }
+  const MAPS = [
+    { id: 'b1', name: 'B1 浅层矿洞', short: 'B1 浅层', unlock: 1,  pool: [['coal', 55], ['copper', 30], ['iron', 15]] },
+    { id: 'b2', name: 'B2 铁脉层',   short: 'B2 铁脉', unlock: 5,  pool: [['coal', 25], ['copper', 35], ['iron', 30], ['silver', 10]] },
+    { id: 'b3', name: 'B3 银脉层',   short: 'B3 银脉', unlock: 12, pool: [['copper', 15], ['iron', 40], ['silver', 35], ['gold', 10]] },
+    { id: 'b4', name: 'B4 金脉层',   short: 'B4 金脉', unlock: 22, pool: [['iron', 25], ['silver', 40], ['gold', 30], ['crystal', 5]] },
+    { id: 'b5', name: 'B5 晶簇洞',   short: 'B5 晶簇', unlock: 35, pool: [['silver', 20], ['gold', 45], ['crystal', 35]] }
+  ];
+
+  const PICKS = [
+    { id: 'wood',    name: '木镐', short: '木镐', cost: 0,    speed: 1.00, yield: 0, desc: '基础' },
+    { id: 'iron',    name: '铁镐', short: '铁镐', cost: 500,  speed: 1.15, yield: 1, desc: '速度 +15% · 产量 +1' },
+    { id: 'crystal', name: '晶镐', short: '晶镐', cost: 5000, speed: 1.35, yield: 2, desc: '速度 +35% · 产量 +2' }
+  ];
+
+  const LAMPS = [
+    { id: 'oil',     name: '油灯',   short: '油灯',   luck: 0,  yield: 0, xp: 0,  max: 0,   refill: 0,   desc: '无加成 · 不耗油' },
+    { id: 'silver',  name: '银光灯', short: '银光灯', luck: 15, yield: 0, xp: 0,  max: 100, refill: 50,  desc: '稀有 +15% · 每镐耗 1 油' },
+    { id: 'crystal', name: '晶光灯', short: '晶光灯', luck: 30, yield: 1, xp: 20, max: 100, refill: 200, desc: '稀有 +30% · 产量 +1 · 经验 +20%' }
   ];
 
   const $ = id => document.getElementById(id);
@@ -230,9 +293,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     return {
       v: SAVE_VERSION,
       gold: 0,
+      level: 1,
+      xp: 0,
+      freePoints: 0,
+      attrs: { strength: 0, intelligence: 0, luck: 0, endurance: 0 },
       pickaxe: 0,
-      depth: 0,
-      layerMined: 0,
+      pick: 'wood',
+      pickOwned: ['wood'],
+      lamp: 'oil',
+      lampFuel: { silver: 0, crystal: 0 },
+      autoRefill: false,
+      map: 0,
       totalMined: 0,
       inv: {},
       auto: false,
@@ -253,12 +324,39 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
         if (n > 0) inv[k] = n;
       }
     }
+    const level = clampInt(raw.level, 1, 99999);
+    const attrs = {};
+    for (const k of ATTRS) attrs[k] = clampInt(raw.attrs && raw.attrs[k], 0, 1e12);
+    let map = clampInt(raw.map != null ? raw.map : raw.depth, 0, MAPS.length - 1);
+    if (level < MAPS[map].unlock) map = 0;
+
+    const pickOwned = ['wood'];
+    if (Array.isArray(raw.pickOwned)) {
+      for (const id of raw.pickOwned) {
+        if (PICKS.some(p => p.id === id) && !pickOwned.includes(id)) pickOwned.push(id);
+      }
+    }
+    const pick = PICKS.some(p => p.id === raw.pick && pickOwned.includes(raw.pick)) ? raw.pick : 'wood';
+    const lamp = LAMPS.some(l => l.id === raw.lamp) ? raw.lamp : 'oil';
+    const lampFuel = {
+      silver: clampInt(raw.lampFuel && raw.lampFuel.silver, 0, 100),
+      crystal: clampInt(raw.lampFuel && raw.lampFuel.crystal, 0, 100)
+    };
+
     return {
       v: SAVE_VERSION,
       gold: Math.max(0, Math.floor(Number(raw.gold) || 0)),
+      level,
+      xp: Math.max(0, Math.floor(Number(raw.xp) || 0)),
+      freePoints: clampInt(raw.freePoints, 0, 1e12),
+      attrs,
       pickaxe: clampInt(raw.pickaxe, 0, 99999),
-      depth: clampInt(raw.depth, 0, LAYERS.length - 1),
-      layerMined: Math.max(0, Math.floor(Number(raw.layerMined) || 0)),
+      pick,
+      pickOwned,
+      lamp,
+      lampFuel,
+      autoRefill: !!raw.autoRefill,
+      map,
       totalMined: Math.max(0, Math.floor(Number(raw.totalMined) || 0)),
       inv,
       auto: !!raw.auto,
@@ -268,26 +366,88 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     };
   }
 
-  function mineTimeMs(st) {
-    return Math.max(400, 1500 - (Number(st.pickaxe) || 0) * 45);
+  function xpNeed(level) {
+    return Math.floor(40 * Math.pow(Math.max(1, level), 1.5));
   }
 
-  function yieldPer(st) {
-    return 1 + Math.floor((Number(st.pickaxe) || 0) / 8);
+  function gainXp(st, amount) {
+    st.xp += amount;
+    let ups = 0;
+    while (st.xp >= xpNeed(st.level) && st.level < 99999) {
+      st.xp -= xpNeed(st.level);
+      st.level++;
+      st.freePoints += 3;
+      ups++;
+    }
+    return ups;
+  }
+
+  function currentPick(st) {
+    return PICKS.find(p => p.id === st.pick) || PICKS[0];
+  }
+
+  function currentLampDef(st) {
+    return LAMPS.find(l => l.id === st.lamp) || LAMPS[0];
+  }
+
+  function activeLamp(st) {
+    const lamp = currentLampDef(st);
+    if (lamp.max > 0 && (st.lampFuel[lamp.id] || 0) <= 0) return LAMPS[0];
+    return lamp;
+  }
+
+  function maybeAutoRefill(st) {
+    const lamp = currentLampDef(st);
+    if (lamp.max <= 0 || st.autoRefill === false) return false;
+    if ((st.lampFuel[lamp.id] || 0) > 0) return false;
+    if (st.gold < lamp.refill) return false;
+    st.gold -= lamp.refill;
+    st.lampFuel[lamp.id] = lamp.max;
+    return true;
+  }
+
+  function mineTimeMs(st) {
+    const pick = currentPick(st);
+    const base = Math.max(600, 1500 - (Number(st.pickaxe) || 0) * 45) / pick.speed;
+    const speed = 1 + Math.min(2.5, (Number(st.attrs.endurance) || 0) / 1000);
+    return Math.max(300, Math.round(base / speed));
+  }
+
+  function yieldPer(st, lamp) {
+    const active = lamp || activeLamp(st);
+    return 1 + Math.floor((Number(st.pickaxe) || 0) / 8) +
+      Math.floor((Number(st.attrs.strength) || 0) / 25) +
+      currentPick(st).yield + (active.yield || 0);
+  }
+
+  function xpMult(st, lamp) {
+    const active = lamp || activeLamp(st);
+    return 1 + (Number(st.attrs.intelligence) || 0) / 1000 + (active.xp || 0) / 100;
+  }
+
+  function luckPct(st, lamp) {
+    const active = lamp || activeLamp(st);
+    return (Number(st.attrs.luck) || 0) / 10 + (active.luck || 0);
   }
 
   function upgradeCost(st) {
     return Math.floor(30 * Math.pow(1.45, Number(st.pickaxe) || 0));
   }
 
-  function weightedPick(pool) {
-    const total = pool.reduce((sum, row) => sum + row[1], 0);
+  function currentMap(st) {
+    return MAPS[clampInt(st.map, 0, MAPS.length - 1)] || MAPS[0];
+  }
+
+  function weightedPick(pool, st, lamp) {
+    const luck = luckPct(st, lamp) / 100;
+    const rows = pool.map(([id, w]) => [id, w * (1 + luck * (ORES[id]?.sens || 0))]);
+    const total = rows.reduce((sum, row) => sum + row[1], 0);
     let r = Math.random() * total;
-    for (const [id, weight] of pool) {
+    for (const [id, weight] of rows) {
       r -= weight;
       if (r <= 0) return id;
     }
-    return pool[pool.length - 1][0];
+    return rows[rows.length - 1][0];
   }
 
   function invValue(st) {
@@ -316,22 +476,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     const per = mineTimeMs(st);
     const count = Math.min(OFFLINE_MAX_MINES, Math.floor(msAway / per));
     if (count <= 0) return null;
-    const layer = LAYERS[st.depth];
+    const map = currentMap(st);
+    const lamp = LAMPS[0];
     const gain = {};
     let qty = 0;
+    let xp = 0;
     for (let i = 0; i < count; i++) {
-      const id = weightedPick(layer.pool);
-      const n = yieldPer(st);
+      const id = weightedPick(map.pool, st, lamp);
+      const n = yieldPer(st, lamp);
       gain[id] = (gain[id] || 0) + n;
       qty += n;
+      xp += (ORES[id]?.xp || 0) * n * xpMult(st, lamp);
     }
     for (const k of Object.keys(gain)) st.inv[k] = (st.inv[k] || 0) + gain[k];
-    st.layerMined += qty;
     st.totalMined += qty;
+    const ups = gainXp(st, xp);
     st.playtime += Math.floor(msAway / 1000);
     let sold = 0;
     if (st.autoSell) sold = sellInventory(st).total;
-    return { count, qty, sold };
+    return { count, qty, sold, ups };
   }
 
   function loadState() {
@@ -345,7 +508,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       const info = offlineMine(st, away);
       if (info) {
         pendingOffline = `离线挖矿 ${fmt(info.count)} 次 · 获得 ${fmt(info.qty)} 块` +
-          (info.sold ? ` · 自动卖矿 +${fmt(info.sold)} 金币` : '');
+          (info.sold ? ` · 自动卖矿 +${fmt(info.sold)} 金币` : '') +
+          (info.ups ? ` · 升级 ${info.ups} 级` : '');
       }
     }
     st.lastSeen = now;
@@ -378,22 +542,47 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
 
   function render() {
     if (!S) return;
-    const layer = LAYERS[S.depth];
-    const maxDepth = S.depth >= LAYERS.length - 1;
-    const progress = Math.min(S.layerMined, layer.need);
+    const map = currentMap(S);
+    const need = xpNeed(S.level);
+    const xpPct = need > 0 ? Math.min(100, S.xp / need * 100) : 100;
 
     $('statGold').textContent = fmt(S.gold);
-    $('statDepth').textContent = 'B' + (S.depth + 1);
+    $('statLevel').textContent = 'Lv.' + S.level;
     $('statPick').textContent = 'Lv.' + S.pickaxe;
 
-    $('layerName').textContent = layer.name;
-    $('layerNeed').textContent = maxDepth
-      ? `${fmt(S.layerMined)} 块`
-      : `${fmt(progress)} / ${fmt(layer.need)}`;
-    $('layerBar').style.width = (maxDepth ? 100 : Math.min(100, progress / layer.need * 100)) + '%';
-    $('mineSpeed').textContent = (mineTimeMs(S) / 1000).toFixed(2) + ' 秒/次';
-    $('mineYield').textContent = '每次 ' + yieldPer(S) + ' 块';
+    $('levelText').textContent = `Lv.${S.level}`;
+    $('xpText').textContent = `${fmt(S.xp)} / ${fmt(need)}`;
+    $('xpBar').style.width = xpPct + '%';
+    $('freePoints').textContent = fmt(S.freePoints);
 
+    $('attrStrength').textContent = fmt(S.attrs.strength);
+    $('attrIntelligence').textContent = fmt(S.attrs.intelligence);
+    $('attrLuck').textContent = fmt(S.attrs.luck);
+    $('attrEndurance').textContent = fmt(S.attrs.endurance);
+    const pick = currentPick(S);
+    const lamp = currentLampDef(S);
+    const active = activeLamp(S);
+    const fuel = lamp.max > 0 ? (S.lampFuel[lamp.id] || 0) : 0;
+
+    $('statPick').textContent = 'Lv.' + S.pickaxe;
+    $('fxStrength').textContent = `产量 +${fmt(Math.floor(S.attrs.strength / 25))}`;
+    $('fxIntelligence').textContent = `经验 +${fmt(Math.round(S.attrs.intelligence / 10))}%`;
+    $('fxLuck').textContent = `稀有 +${fmt(Math.round(S.attrs.luck / 10))}%`;
+    $('fxEndurance').textContent = `速度 +${fmt(Math.round(Math.min(2.5, S.attrs.endurance / 1000) * 100))}%`;
+    document.querySelectorAll('.plus').forEach(b => { b.disabled = S.freePoints <= 0; });
+
+    $('mapNow').textContent = map.name;
+    $('mineTitle').textContent = map.name;
+    $('mapList').innerHTML = MAPS.map((m, i) => {
+      const locked = S.level < m.unlock;
+      const activeMap = S.map === i;
+      return `<button type="button" class="map-btn${activeMap ? ' active' : ''}${locked ? ' locked' : ''}" data-map="${i}" ${locked ? 'disabled' : ''}><b>${m.short}</b><small>${locked ? 'Lv.' + m.unlock + ' 解锁' : m.pool.map(([id]) => ORES[id].name).join(' / ')}</small></button>`;
+    }).join('');
+
+    $('mineSpeed').textContent = (mineTimeMs(S) / 1000).toFixed(2) + ' 秒/次';
+    $('mineYield').textContent = fmt(yieldPer(S, active));
+    $('mineLuck').textContent = fmt(Math.round(luckPct(S, active))) + '%';
+    $('mineOres').textContent = map.pool.map(([id]) => ORES[id].name).join(' / ');
     $('mineBtn').disabled = mining;
     $('mineBtn').textContent = mining ? '挖矿中…' : '挖矿';
     $('autoBtn').textContent = '自动挖矿：' + (S.auto ? '开' : '关');
@@ -413,51 +602,60 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     $('sellBtn').disabled = value <= 0;
     $('autoSell').checked = S.autoSell;
 
-    const cost = upgradeCost(S);
-    $('upgradeInfo').textContent = `Lv.${S.pickaxe} → Lv.${S.pickaxe + 1}`;
-    $('upgradeBtn').textContent = `升级镐子 · ${fmt(cost)} 金币`;
-    $('upgradeBtn').disabled = S.gold < cost;
+    $('pickInfo').textContent = `${pick.name} · Lv.${S.pickaxe}`;
+    $('pickList').innerHTML = PICKS.map(p => {
+      const owned = S.pickOwned.includes(p.id);
+      const activePick = S.pick === p.id;
+      const locked = !owned;
+      return `<button type="button" class="pick-btn${activePick ? ' active' : ''}${locked ? ' locked' : ''}" data-pick="${p.id}"><b>${p.short}</b><small>${p.desc}</small><small>${owned ? (activePick ? '使用中' : '已拥有') : fmt(p.cost) + ' 金币'}</small></button>`;
+    }).join('');
+    $('upgradeBtn').textContent = `升级${pick.name} · ${fmt(upgradeCost(S))} 金币`;
+    $('upgradeBtn').disabled = S.gold < upgradeCost(S);
 
-    if (maxDepth) {
-      $('depthBtn').textContent = '已达最深矿层';
-      $('depthBtn').disabled = true;
-    } else if (progress < layer.need) {
-      $('depthBtn').textContent = `下潜 · 还需 ${fmt(layer.need - progress)} 块`;
-      $('depthBtn').disabled = true;
-    } else {
-      $('depthBtn').textContent = `下潜到 B${S.depth + 2}`;
-      $('depthBtn').disabled = false;
-    }
+    $('lampInfo').textContent = lamp.max > 0 ? `${lamp.name} · ${fuel}/${lamp.max}` : `${lamp.name} · 无限`;
+    $('lampList').innerHTML = LAMPS.map(l => {
+      const activeLampSel = S.lamp === l.id;
+      const f = l.max > 0 ? (S.lampFuel[l.id] || 0) : 0;
+      return `<button type="button" class="lamp-btn${activeLampSel ? ' active' : ''}" data-lamp="${l.id}"><b>${l.short}</b><small>${l.desc}</small><small>${l.max > 0 ? '油 ' + f + '/' + l.max : '无限'}</small></button>`;
+    }).join('');
+    $('refillBtn').textContent = lamp.max > 0 ? `补充${lamp.name} · ${fmt(lamp.refill)} 金币` : '油灯无需补充';
+    $('refillBtn').disabled = lamp.max <= 0 || fuel >= lamp.max || S.gold < lamp.refill;
+    $('autoRefill').checked = S.autoRefill;
 
     $('saveStatus').textContent = lastSaveText || '本地自动保存';
     $('totalMined').textContent = fmt(S.totalMined);
     $('playtime').textContent = playtimeText(S.playtime);
-
-    $('mineGrid').innerHTML = Array.from({ length: 9 }, (_, i) => {
-      const id = layer.pool[i % layer.pool.length][0];
-      return `<div class="tile" style="--ore:${ORES[id].color}" title="${ORES[id].name}"></div>`;
-    }).join('');
-    $('mineGrid').classList.toggle('digging', mining);
   }
 
   function startMine() {
     if (mining || !S) return;
+    maybeAutoRefill(S);
     mining = true;
     render();
     mineTimer = setTimeout(() => {
       mineTimer = null;
       mining = false;
       if (!S) return;
-      const layer = LAYERS[S.depth];
-      const ore = weightedPick(layer.pool);
-      const n = yieldPer(S);
+      const map = currentMap(S);
+      const lamp = activeLamp(S);
+      const ore = weightedPick(map.pool, S, lamp);
+      const n = yieldPer(S, lamp);
+      const xp = (ORES[ore]?.xp || 0) * n * xpMult(S, lamp);
       S.inv[ore] = (S.inv[ore] || 0) + n;
-      S.layerMined += n;
       S.totalMined += n;
+      if (lamp.max > 0) {
+        const left = S.lampFuel[lamp.id] || 0;
+        if (left > 0) S.lampFuel[lamp.id] = left - 1;
+      }
+      const ups = gainXp(S, xp);
       const sold = S.autoSell ? sellInventory(S).total : 0;
       save();
       render();
-      toast(`+${n} ${ORES[ore].name}${sold ? ` · 自动卖矿 +${fmt(sold)} 金币` : ''}`);
+      if (ups) {
+        toast(`升级 Lv.${S.level} · 获得 ${ups * 3} 点属性点`);
+      } else {
+        toast(`+${n} ${ORES[ore].name} · +${fmt(xp)} 经验${sold ? ` · 卖矿 +${fmt(sold)}` : ''}`);
+      }
       if (S.auto) startMine();
     }, mineTimeMs(S));
   }
@@ -480,15 +678,57 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     toast(`镐子升级到 Lv.${S.pickaxe} · ${(mineTimeMs(S) / 1000).toFixed(2)} 秒/次`);
   }
 
-  function descend() {
-    const layer = LAYERS[S.depth];
-    if (S.depth >= LAYERS.length - 1) { toast('已经是最深层'); return; }
-    if (S.layerMined < layer.need) { toast(`还差 ${fmt(layer.need - S.layerMined)} 块`); return; }
-    S.depth++;
-    S.layerMined = 0;
+  function addAttr(key) {
+    if (!ATTRS.includes(key) || S.freePoints <= 0) return;
+    S.freePoints--;
+    S.attrs[key]++;
     save();
     render();
-    toast(`进入 ${LAYERS[S.depth].name}`);
+  }
+
+  function selectPick(id) {
+    const pick = PICKS.find(p => p.id === id);
+    if (!pick) return;
+    if (!S.pickOwned.includes(id)) {
+      if (S.gold < pick.cost) { toast(`${pick.name}需要 ${fmt(pick.cost)} 金币`); return; }
+      S.gold -= pick.cost;
+      S.pickOwned.push(id);
+    }
+    S.pick = id;
+    save();
+    render();
+    toast(`已装备 ${pick.name}`);
+  }
+
+  function setLamp(id) {
+    if (!LAMPS.some(l => l.id === id)) return;
+    S.lamp = id;
+    save();
+    render();
+    toast(`已切换 ${currentLampDef(S).name}`);
+  }
+
+  function refillLamp() {
+    const lamp = currentLampDef(S);
+    if (lamp.max <= 0) { toast('油灯不需要补充'); return; }
+    if ((S.lampFuel[lamp.id] || 0) >= lamp.max) { toast('灯油已满'); return; }
+    if (S.gold < lamp.refill) { toast('金币不足'); return; }
+    S.gold -= lamp.refill;
+    S.lampFuel[lamp.id] = lamp.max;
+    save();
+    render();
+    toast(`${lamp.name}补充完毕`);
+  }
+
+  function setMap(i) {
+    const map = MAPS[i];
+    if (!map) return;
+    if (S.level < map.unlock) { toast(`需要 Lv.${map.unlock} 解锁`); return; }
+    if (S.map === i) return;
+    S.map = i;
+    save();
+    render();
+    toast(`进入 ${map.name}`);
   }
 
   function exportSave() {
@@ -559,7 +799,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       render();
     });
     $('upgradeBtn').addEventListener('click', upgrade);
-    $('depthBtn').addEventListener('click', descend);
+    document.querySelectorAll('.plus').forEach(btn => {
+      btn.addEventListener('click', () => addAttr(btn.dataset.attr));
+    });
+    $('mapList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-map]');
+      if (btn && !btn.disabled) setMap(Number(btn.dataset.map));
+    });
+    $('pickList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-pick]');
+      if (btn) selectPick(btn.dataset.pick);
+    });
+    $('lampList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-lamp]');
+      if (btn) setLamp(btn.dataset.lamp);
+    });
+    $('refillBtn').addEventListener('click', refillLamp);
+    $('autoRefill').addEventListener('change', e => {
+      S.autoRefill = !!e.target.checked;
+      save();
+      render();
+    });
     $('exportBtn').addEventListener('click', exportSave);
     $('importFile').addEventListener('change', e => {
       const f = e.target.files && e.target.files[0];
@@ -594,7 +854,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     mine: startMine,
     sell: sellAll,
     upgrade,
-    descend,
+    addAttr,
+    setMap,
+    selectPick,
+    setLamp,
+    refillLamp,
     exportSave,
     save,
     render
