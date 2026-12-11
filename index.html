@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<meta name="description" content="挖矿放置：竖屏像素风挂机挖矿小游戏，本地存档，可导出导入。">
+<title>挖矿放置 · Miner Idle</title>
+<style>
+:root{
+  --bg:#0b0d13;
+  --panel:#171b26;
+  --panel-2:#1f2532;
+  --border:#3b4559;
+  --border-light:#66738c;
+  --text:#e9e5d8;
+  --muted:#8d97aa;
+  --gold:#f2c14e;
+  --green:#7ee0c3;
+  --red:#e06a5f;
+  --shadow:#05070b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;
+  background:
+    radial-gradient(ellipse at 50% -10%, #1b2433 0%, #0b0d13 55%),
+    repeating-linear-gradient(0deg, #0b0d13 0 3px, #0d1017 3px 6px);
+  color:var(--text);
+  font-family:"Courier New","MS Gothic",monospace;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:none;
+  image-rendering:pixelated;
+}
+button,input{font:inherit}
+.shell{width:100%;max-width:440px;min-height:100dvh;margin:0 auto;padding:12px 12px 28px}
+header{padding:4px 2px 10px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand-mark{
+  width:38px;height:38px;display:grid;place-items:center;
+  background:#273247;border:2px solid var(--border-light);
+  box-shadow:4px 4px 0 var(--shadow);color:var(--gold);
+  font-size:22px;font-weight:bold;
+}
+.brand h1{margin:0;font-size:21px;letter-spacing:2px;text-shadow:2px 2px 0 #000}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{
+  background:var(--panel);border:2px solid var(--border);
+  box-shadow:3px 3px 0 var(--shadow);padding:7px 8px;min-width:0;
+}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.stat strong{display:block;color:var(--gold);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{
+  background:var(--panel);border:2px solid var(--border);
+  box-shadow:4px 4px 0 var(--shadow);padding:10px;margin:10px 0;
+}
+.panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:bold;letter-spacing:1px}
+.panel-title span:last-child{color:var(--muted);font-size:11px;font-weight:normal;letter-spacing:0}
+.mine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.tile{
+  aspect-ratio:1.25/1;background:#202735;border:2px solid #090b10;
+  box-shadow:inset 0 0 0 2px #2e384b,inset 0 -6px 0 #121722;
+  position:relative;overflow:hidden;
+}
+.tile::before{
+  content:"";position:absolute;left:50%;top:50%;width:42%;height:42%;
+  transform:translate(-50%,-50%);
+  background:var(--ore,#66738c);
+  box-shadow:3px 3px 0 #090b10, inset -3px -3px 0 rgba(0,0,0,.28);
+}
+.mine-grid.digging .tile::before{animation:dig .18s steps(2,end) infinite}
+.mine-grid.digging .tile:nth-child(2n)::before{animation-delay:.06s}
+.mine-grid.digging .tile:nth-child(3n)::before{animation-delay:.1s}
+@keyframes dig{50%{transform:translate(-50%,-50%) translate(2px,2px)}}
+.progress{height:10px;background:#090b10;border:2px solid var(--border);margin:8px 0;padding:1px}
+.progress i{display:block;height:100%;width:0;background:var(--green);transition:width .18s steps(4,end)}
+.mine-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:8px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions>button,.file-btn{flex:1 1 120px}
+button,.file-btn{
+  min-height:42px;padding:8px 10px;color:var(--text);background:#2b3547;
+  border:2px solid var(--border-light);box-shadow:3px 3px 0 var(--shadow);
+  border-radius:0;font-weight:bold;letter-spacing:.5px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  touch-action:manipulation;user-select:none;
+}
+button:hover,.file-btn:hover{background:#364257}
+button:active,.file-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+button:disabled,.file-btn.disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--shadow)}
+button.secondary{background:#202635;border-color:var(--border)}
+button.active{background:#1e493f;border-color:var(--green);color:#d9fff5}
+button.danger{background:#3a2022;border-color:#8f4d4d;color:#ffd9d6}
+button.wide{width:100%;margin-top:7px}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.inv-list{display:grid;gap:5px;min-height:42px}
+.inv-row{display:flex;align-items:center;gap:8px;padding:5px 7px;background:var(--panel-2);border:1px solid #2a3344}
+.inv-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-count{color:var(--muted);font-size:12px}
+.inv-value{color:var(--gold);font-size:12px;min-width:64px;text-align:right}
+.ore-chip{width:13px;height:13px;background:var(--c);box-shadow:2px 2px 0 #090b10, inset -2px -2px 0 rgba(0,0,0,.3);flex:0 0 auto}
+.empty{color:var(--muted);font-size:12px;padding:10px 4px;text-align:center}
+.check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;padding:0 4px;cursor:pointer}
+.check input{
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;
+  background:#090b10;border:2px solid var(--border-light);
+  box-shadow:2px 2px 0 var(--shadow);display:grid;place-items:center;
+  cursor:pointer;flex:0 0 auto;
+}
+.check input:checked::after{content:"";width:7px;height:7px;background:var(--gold);box-shadow:1px 1px 0 #000}
+.note{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;letter-spacing:.5px}
+.toast{
+  position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);
+  max-width:calc(100vw - 32px);padding:9px 14px;background:#10141d;
+  border:2px solid var(--gold);box-shadow:4px 4px 0 var(--shadow);
+  color:var(--text);font-size:12px;opacity:0;pointer-events:none;
+  transition:opacity .12s,transform .12s;z-index:20;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){
+  .shell{padding:8px 8px 20px}
+  .brand h1{font-size:18px}
+  .stat strong{font-size:13px}
+  .actions>button,.file-btn{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <span class="brand-mark">▣</span>
+      <div>
+        <h1>挖矿放置</h1>
+        <p>MINER IDLE · 竖屏像素挂机</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>金币</small><strong id="statGold">0</strong></div>
+      <div class="stat"><small>深度</small><strong id="statDepth">B1</strong></div>
+      <div class="stat"><small>镐子</small><strong id="statPick">Lv.0</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-title"><span id="layerName">B1 浅层矿洞</span><span id="layerNeed">0 / 30</span></div>
+      <div class="mine-grid" id="mineGrid"></div>
+      <div class="progress"><i id="layerBar"></i></div>
+      <div class="mine-meta"><span id="mineSpeed">1.50 秒/次</span><span id="mineYield">每次 1 块</span></div>
+      <div class="actions">
+        <button id="mineBtn">挖矿</button>
+        <button id="autoBtn" class="secondary">自动挖矿：关</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>背包</span><span id="invValue">0 金币</span></div>
+      <div class="inv-list" id="invList"></div>
+      <div class="actions">
+        <button id="sellBtn">全部卖出</button>
+        <label class="check"><input id="autoSell" type="checkbox"> 自动卖矿</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>升级</span><span id="upgradeInfo"></span></div>
+      <button id="upgradeBtn" class="wide">升级镐子</button>
+      <button id="depthBtn" class="wide secondary">下潜</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>存档</span><span id="saveStatus">本地自动保存</span></div>
+      <div class="actions">
+        <button id="exportBtn" class="secondary">导出存档</button>
+        <label class="file-btn">导入<input id="importFile" type="file" accept=".json,application/json"></label>
+        <button id="resetBtn" class="danger">重置</button>
+      </div>
+      <p class="note">无云存档。换设备或清浏览器前，请先导出 JSON。</p>
+    </section>
+
+    <footer>总挖掘 <span id="totalMined">0</span> 块 · 游戏时间 <span id="playtime">0 分钟</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SAVE_KEY = 'miner-idle-save-v1';
+  const SAVE_VERSION = 1;
+  const OFFLINE_CAP_MS = 8 * 3600 * 1000;
+  const OFFLINE_MAX_MINES = 20000;
+
+  const ORES = {
+    coal:    { name: '煤',   value: 2,   color: '#5c6270' },
+    copper:  { name: '铜',   value: 5,   color: '#b87333' },
+    iron:    { name: '铁',   value: 14,  color: '#9aa4b2' },
+    silver:  { name: '银',   value: 45,  color: '#d8e2ea' },
+    gold:    { name: '金',   value: 140, color: '#f2c14e' },
+    crystal: { name: '晶',   value: 420, color: '#6ee7ff' }
+  };
+
+  const LAYERS = [
+    { name: 'B1 浅层矿洞', need: 30,   pool: [['coal', 55], ['copper', 30], ['iron', 15]] },
+    { name: 'B2 铁脉层',   need: 120,  pool: [['coal', 25], ['copper', 35], ['iron', 30], ['silver', 10]] },
+    { name: 'B3 银脉层',   need: 400,  pool: [['copper', 15], ['iron', 40], ['silver', 35], ['gold', 10]] },
+    { name: 'B4 金脉层',   need: 1200, pool: [['iron', 25], ['silver', 40], ['gold', 30], ['crystal', 5]] },
+    { name: 'B5 晶簇洞',   need: 3000, pool: [['silver', 20], ['gold', 45], ['crystal', 35]] }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  let S = null;
+  let mining = false;
+  let mineTimer = null;
+  let toastTimer = null;
+  let pendingOffline = '';
+  let lastSaveText = '';
+
+  const fmt = n => Math.floor(Number(n) || 0).toLocaleString('zh-CN');
+  const clampInt = (n, min, max) => Math.min(max, Math.max(min, Math.floor(Number(n) || 0)));
+
+  function defaultState() {
+    return {
+      v: SAVE_VERSION,
+      gold: 0,
+      pickaxe: 0,
+      depth: 0,
+      layerMined: 0,
+      totalMined: 0,
+      inv: {},
+      auto: false,
+      autoSell: false,
+      playtime: 0,
+      lastSeen: Date.now()
+    };
+  }
+
+  function normalize(raw) {
+    const d = defaultState();
+    if (!raw || typeof raw !== 'object') return d;
+    const inv = {};
+    if (raw.inv && typeof raw.inv === 'object') {
+      for (const k of Object.keys(raw.inv)) {
+        if (!ORES[k]) continue;
+        const n = clampInt(raw.inv[k], 0, 1e15);
+        if (n > 0) inv[k] = n;
+      }
+    }
+    return {
+      v: SAVE_VERSION,
+      gold: Math.max(0, Math.floor(Number(raw.gold) || 0)),
+      pickaxe: clampInt(raw.pickaxe, 0, 99999),
+      depth: clampInt(raw.depth, 0, LAYERS.length - 1),
+      layerMined: Math.max(0, Math.floor(Number(raw.layerMined) || 0)),
+      totalMined: Math.max(0, Math.floor(Number(raw.totalMined) || 0)),
+      inv,
+      auto: !!raw.auto,
+      autoSell: !!raw.autoSell,
+      playtime: Math.max(0, Math.floor(Number(raw.playtime) || 0)),
+      lastSeen: Number(raw.lastSeen) || Date.now()
+    };
+  }
+
+  function mineTimeMs(st) {
+    return Math.max(400, 1500 - (Number(st.pickaxe) || 0) * 45);
+  }
+
+  function yieldPer(st) {
+    return 1 + Math.floor((Number(st.pickaxe) || 0) / 8);
+  }
+
+  function upgradeCost(st) {
+    return Math.floor(30 * Math.pow(1.45, Number(st.pickaxe) || 0));
+  }
+
+  function weightedPick(pool) {
+    const total = pool.reduce((sum, row) => sum + row[1], 0);
+    let r = Math.random() * total;
+    for (const [id, weight] of pool) {
+      r -= weight;
+      if (r <= 0) return id;
+    }
+    return pool[pool.length - 1][0];
+  }
+
+  function invValue(st) {
+    let total = 0;
+    for (const k of Object.keys(st.inv)) total += (ORES[k]?.value || 0) * st.inv[k];
+    return total;
+  }
+
+  function sellInventory(st) {
+    let total = 0;
+    let count = 0;
+    for (const k of Object.keys(st.inv)) {
+      const n = st.inv[k] || 0;
+      if (n <= 0) continue;
+      total += (ORES[k]?.value || 0) * n;
+      count += n;
+    }
+    if (count > 0) {
+      st.inv = {};
+      st.gold += total;
+    }
+    return { total, count };
+  }
+
+  function offlineMine(st, msAway) {
+    const per = mineTimeMs(st);
+    const count = Math.min(OFFLINE_MAX_MINES, Math.floor(msAway / per));
+    if (count <= 0) return null;
+    const layer = LAYERS[st.depth];
+    const gain = {};
+    let qty = 0;
+    for (let i = 0; i < count; i++) {
+      const id = weightedPick(layer.pool);
+      const n = yieldPer(st);
+      gain[id] = (gain[id] || 0) + n;
+      qty += n;
+    }
+    for (const k of Object.keys(gain)) st.inv[k] = (st.inv[k] || 0) + gain[k];
+    st.layerMined += qty;
+    st.totalMined += qty;
+    st.playtime += Math.floor(msAway / 1000);
+    let sold = 0;
+    if (st.autoSell) sold = sellInventory(st).total;
+    return { count, qty, sold };
+  }
+
+  function loadState() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { raw = null; }
+    if (!raw) return defaultState();
+    const st = normalize(raw);
+    const now = Date.now();
+    const away = Math.max(0, Math.min(OFFLINE_CAP_MS, now - (Number(st.lastSeen) || now)));
+    if (st.auto && away > 1000) {
+      const info = offlineMine(st, away);
+      if (info) {
+        pendingOffline = `离线挖矿 ${fmt(info.count)} 次 · 获得 ${fmt(info.qty)} 块` +
+          (info.sold ? ` · 自动卖矿 +${fmt(info.sold)} 金币` : '');
+      }
+    }
+    st.lastSeen = now;
+    return st;
+  }
+
+  function save() {
+    if (!S) return;
+    S.lastSeen = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 空间不足时静默失败 */ }
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    lastSaveText = `已保存 ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  function playtimeText(sec) {
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `${min} 分钟`;
+    const h = Math.floor(min / 60);
+    return `${h} 小时 ${min % 60} 分`;
+  }
+
+  function render() {
+    if (!S) return;
+    const layer = LAYERS[S.depth];
+    const maxDepth = S.depth >= LAYERS.length - 1;
+    const progress = Math.min(S.layerMined, layer.need);
+
+    $('statGold').textContent = fmt(S.gold);
+    $('statDepth').textContent = 'B' + (S.depth + 1);
+    $('statPick').textContent = 'Lv.' + S.pickaxe;
+
+    $('layerName').textContent = layer.name;
+    $('layerNeed').textContent = maxDepth
+      ? `${fmt(S.layerMined)} 块`
+      : `${fmt(progress)} / ${fmt(layer.need)}`;
+    $('layerBar').style.width = (maxDepth ? 100 : Math.min(100, progress / layer.need * 100)) + '%';
+    $('mineSpeed').textContent = (mineTimeMs(S) / 1000).toFixed(2) + ' 秒/次';
+    $('mineYield').textContent = '每次 ' + yieldPer(S) + ' 块';
+
+    $('mineBtn').disabled = mining;
+    $('mineBtn').textContent = mining ? '挖矿中…' : '挖矿';
+    $('autoBtn').textContent = '自动挖矿：' + (S.auto ? '开' : '关');
+    $('autoBtn').classList.toggle('active', S.auto);
+
+    const entries = Object.keys(ORES).filter(k => (S.inv[k] || 0) > 0)
+      .sort((a, b) => ORES[b].value - ORES[a].value);
+    $('invList').innerHTML = entries.length
+      ? entries.map(k => {
+          const o = ORES[k];
+          const n = S.inv[k];
+          return `<div class="inv-row"><span class="ore-chip" style="--c:${o.color}"></span><span class="inv-name">${o.name}</span><span class="inv-count">×${fmt(n)}</span><span class="inv-value">${fmt(o.value * n)} 金</span></div>`;
+        }).join('')
+      : '<div class="empty">背包空空，下去挖两镐。</div>';
+    const value = invValue(S);
+    $('invValue').textContent = fmt(value) + ' 金币';
+    $('sellBtn').disabled = value <= 0;
+    $('autoSell').checked = S.autoSell;
+
+    const cost = upgradeCost(S);
+    $('upgradeInfo').textContent = `Lv.${S.pickaxe} → Lv.${S.pickaxe + 1}`;
+    $('upgradeBtn').textContent = `升级镐子 · ${fmt(cost)} 金币`;
+    $('upgradeBtn').disabled = S.gold < cost;
+
+    if (maxDepth) {
+      $('depthBtn').textContent = '已达最深矿层';
+      $('depthBtn').disabled = true;
+    } else if (progress < layer.need) {
+      $('depthBtn').textContent = `下潜 · 还需 ${fmt(layer.need - progress)} 块`;
+      $('depthBtn').disabled = true;
+    } else {
+      $('depthBtn').textContent = `下潜到 B${S.depth + 2}`;
+      $('depthBtn').disabled = false;
+    }
+
+    $('saveStatus').textContent = lastSaveText || '本地自动保存';
+    $('totalMined').textContent = fmt(S.totalMined);
+    $('playtime').textContent = playtimeText(S.playtime);
+
+    $('mineGrid').innerHTML = Array.from({ length: 9 }, (_, i) => {
+      const id = layer.pool[i % layer.pool.length][0];
+      return `<div class="tile" style="--ore:${ORES[id].color}" title="${ORES[id].name}"></div>`;
+    }).join('');
+    $('mineGrid').classList.toggle('digging', mining);
+  }
+
+  function startMine() {
+    if (mining || !S) return;
+    mining = true;
+    render();
+    mineTimer = setTimeout(() => {
+      mineTimer = null;
+      mining = false;
+      if (!S) return;
+      const layer = LAYERS[S.depth];
+      const ore = weightedPick(layer.pool);
+      const n = yieldPer(S);
+      S.inv[ore] = (S.inv[ore] || 0) + n;
+      S.layerMined += n;
+      S.totalMined += n;
+      const sold = S.autoSell ? sellInventory(S).total : 0;
+      save();
+      render();
+      toast(`+${n} ${ORES[ore].name}${sold ? ` · 自动卖矿 +${fmt(sold)} 金币` : ''}`);
+      if (S.auto) startMine();
+    }, mineTimeMs(S));
+  }
+
+  function sellAll() {
+    const r = sellInventory(S);
+    if (!r.count) { toast('背包里没有矿石'); return; }
+    save();
+    render();
+    toast(`卖出 ${fmt(r.count)} 块 · +${fmt(r.total)} 金币`);
+  }
+
+  function upgrade() {
+    const cost = upgradeCost(S);
+    if (S.gold < cost) { toast('金币不足'); return; }
+    S.gold -= cost;
+    S.pickaxe++;
+    save();
+    render();
+    toast(`镐子升级到 Lv.${S.pickaxe} · ${(mineTimeMs(S) / 1000).toFixed(2)} 秒/次`);
+  }
+
+  function descend() {
+    const layer = LAYERS[S.depth];
+    if (S.depth >= LAYERS.length - 1) { toast('已经是最深层'); return; }
+    if (S.layerMined < layer.need) { toast(`还差 ${fmt(layer.need - S.layerMined)} 块`); return; }
+    S.depth++;
+    S.layerMined = 0;
+    save();
+    render();
+    toast(`进入 ${LAYERS[S.depth].name}`);
+  }
+
+  function exportSave() {
+    const data = JSON.stringify({
+      game: 'miner-idle',
+      version: SAVE_VERSION,
+      exportedAt: new Date().toISOString(),
+      state: S
+    }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+    a.href = url;
+    a.download = `miner-save-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('存档已导出');
+  }
+
+  async function importSave(file) {
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      const raw = data && data.state ? data.state : data;
+      if (!raw || typeof raw !== 'object') throw new Error('bad save');
+      if (!confirm('导入会覆盖当前存档，继续？')) return;
+      clearTimeout(mineTimer);
+      mineTimer = null;
+      mining = false;
+      S = normalize(raw);
+      S.lastSeen = Date.now();
+      save();
+      render();
+      toast('存档导入成功');
+    } catch (e) {
+      toast('导入失败：存档格式不正确');
+    }
+  }
+
+  function resetGame() {
+    if (!confirm('确定重置全部进度？此操作不可撤销。')) return;
+    clearTimeout(mineTimer);
+    mineTimer = null;
+    mining = false;
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    S = defaultState();
+    save();
+    render();
+    toast('已重置');
+  }
+
+  function bind() {
+    $('mineBtn').addEventListener('click', startMine);
+    $('autoBtn').addEventListener('click', () => {
+      S.auto = !S.auto;
+      save();
+      render();
+      if (S.auto && !mining) startMine();
+    });
+    $('sellBtn').addEventListener('click', sellAll);
+    $('autoSell').addEventListener('change', e => {
+      S.autoSell = !!e.target.checked;
+      save();
+      render();
+    });
+    $('upgradeBtn').addEventListener('click', upgrade);
+    $('depthBtn').addEventListener('click', descend);
+    $('exportBtn').addEventListener('click', exportSave);
+    $('importFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) importSave(f);
+      e.target.value = '';
+    });
+    $('resetBtn').addEventListener('click', resetGame);
+  }
+
+  function boot() {
+    S = loadState();
+    bind();
+    render();
+    save();
+    if (pendingOffline) {
+      setTimeout(() => toast(pendingOffline), 300);
+      pendingOffline = '';
+    }
+    setInterval(() => {
+      if (document.hidden || !S) return;
+      S.playtime += 5;
+      save();
+      render();
+    }, 5000);
+    window.addEventListener('beforeunload', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  }
+
+  // 暴露少量调试接口，方便本地测试；不影响正常玩法。
+  window.Miner = {
+    get state() { return S; },
+    mine: startMine,
+    sell: sellAll,
+    upgrade,
+    descend,
+    exportSave,
+    save,
+    render
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
