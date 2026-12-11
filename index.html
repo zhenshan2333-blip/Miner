@@ -141,6 +141,99 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
   transition:opacity .12s,transform .12s;z-index:20;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100dvh;max-width:1180px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100dvh;padding:18px 12px;border-right:2px solid var(--border);background:#10141d;display:flex;flex-direction:column;gap:6px}
+.side-brand{display:flex;align-items:center;gap:8px;padding:0 4px 10px;border-bottom:2px solid var(--border)}
+.side-brand .brand-mark{width:32px;height:32px;font-size:18px}
+.side-brand b{font-size:16px;letter-spacing:1px}
+.side-brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
+.side-nav{display:grid;gap:4px;margin-top:16px}
+.side-nav button{justify-content:flex-start;min-height:40px;padding:7px 10px;background:transparent;border-color:transparent;box-shadow:none;color:var(--muted);font-size:13px}
+.side-nav button.active{background:#1e493f;border-color:var(--green);color:#d9fff5;box-shadow:3px 3px 0 var(--shadow)}
+.side-nav button small{margin-left:auto;font-size:10px;color:inherit;opacity:.7}
+.side-foot{margin-top:auto;color:var(--muted);font-size:10px;line-height:1.6;padding:8px 4px}
+.content{min-width:0;max-width:980px;width:100%;margin:0 auto;padding:14px 16px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px;border-bottom:2px solid var(--border);margin-bottom:12px;position:sticky;top:0;background:linear-gradient(#0b0d13 82%,rgba(11,13,19,0));z-index:6}
+.player{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:38px;height:38px;display:grid;place-items:center;background:#273247;border:2px solid var(--border-light);box-shadow:3px 3px 0 var(--shadow);color:var(--gold);font-weight:bold}
+.player-copy{min-width:0}
+.player-name{font-weight:bold;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-name span{color:var(--gold);font-size:10px;border:1px solid #54472a;background:#2b2417;padding:1px 5px;margin-left:5px;vertical-align:2px}
+.player-sub{color:var(--muted);font-size:10px;letter-spacing:.5px}
+.resources{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:10px;color:var(--muted)}
+.resources span{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.resources b{color:var(--gold);font-size:13px}
+.page{display:none}
+.page.active{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;margin-bottom:12px}
+.mine-art{
+  position:relative;overflow:hidden;min-height:250px;
+  background:
+    radial-gradient(ellipse at 50% 110%, #273243 0%, #111722 55%, #090c12 100%),
+    repeating-linear-gradient(0deg, #0e131c 0 8px, #101620 8px 16px);
+  border:2px solid var(--border);box-shadow:4px 4px 0 var(--shadow);
+}
+.mine-art::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(115deg, transparent 0 42%, rgba(104,124,154,.14) 42% 44%, transparent 44% 100%),
+    linear-gradient(70deg, transparent 0 60%, rgba(104,124,154,.10) 60% 62%, transparent 62% 100%);
+  pointer-events:none;
+}
+.tunnel{
+  position:absolute;left:50%;bottom:0;width:48%;height:70%;transform:translateX(-50%);
+  background:#05070b;border:10px solid #2a3344;border-bottom:0;border-radius:110px 110px 0 0;
+  box-shadow:inset 0 0 0 4px #111722, inset 0 0 24px #000;
+}
+.tunnel::before{content:"";position:absolute;left:8%;right:8%;top:20%;height:8px;background:#3c4a60;box-shadow:0 18px 0 #2d394b}
+.ore-glint{position:absolute;width:9px;height:9px;background:var(--ore,#66738c);box-shadow:2px 2px 0 #05070b;animation:glint 2.4s steps(2,end) infinite}
+.mine-art.digging .ore-glint{animation-duration:.26s}
+@keyframes glint{50%{opacity:.35;transform:translateY(2px)}}
+.hero-caption{position:absolute;left:10px;bottom:9px;background:#0b0f17cc;border:1px solid #3b4559;padding:3px 8px;color:var(--muted);font-size:10px;letter-spacing:.5px}
+.hero-info{background:var(--panel);border:2px solid var(--border);box-shadow:4px 4px 0 var(--shadow);padding:12px;display:flex;flex-direction:column;gap:8px}
+.hero-info h2{margin:0;font-size:15px;letter-spacing:.5px}
+.hero-info .sub{color:var(--muted);font-size:11px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.hero-stats div{background:var(--panel-2);border:1px solid #2a3344;padding:5px 7px;min-width:0}
+.hero-stats small{display:block;color:var(--muted);font-size:10px}
+.hero-stats b{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cast-track{height:9px;background:#090b10;border:2px solid var(--border);padding:1px;margin:2px 0}
+.cast-track i{display:block;height:100%;width:0;background:var(--gold)}
+.last-drop{min-height:36px;padding:5px 8px;background:var(--panel-2);border:1px dashed #3b4559;color:var(--muted);font-size:11px;display:flex;align-items:center;gap:7px}
+.last-drop b{color:var(--gold)}
+.quick-links{display:flex;gap:6px;flex-wrap:wrap}
+.quick-links button{flex:1 1 90px;min-height:34px;padding:4px 6px;font-size:11px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.codex-list{display:grid;gap:5px}
+.codex-row{display:grid;grid-template-columns:16px 48px 1fr auto;align-items:center;gap:7px;background:var(--panel-2);border:1px solid #2a3344;padding:6px 8px;font-size:12px}
+.codex-row .bar{height:4px;background:#090b10;border:1px solid #2a3344;margin-top:3px}
+.codex-row .bar i{display:block;height:100%;background:var(--green);width:0}
+.codex-row small{display:block;color:var(--muted);font-size:10px}
+.codex-row b{color:var(--gold);font-size:11px;text-align:right}
+.bottom-nav{display:none}
+@media(max-width:760px){
+  .app{display:block}
+  .sidebar{display:none}
+  .content{padding:9px 9px 76px;max-width:none}
+  .topbar{padding:6px 0 10px}
+  .hero{grid-template-columns:1fr}
+  .mine-art{min-height:180px}
+  .two-col{grid-template-columns:1fr}
+  .resources{gap:7px}
+  .resources b{font-size:12px}
+  .bottom-nav{
+    display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;
+    background:#10141d;border-top:2px solid var(--border);z-index:30;
+    padding:4px 2px calc(4px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button{
+    min-height:48px;padding:3px 2px;flex-direction:column;gap:2px;font-size:9px;
+    border:none;box-shadow:none;background:transparent;color:var(--muted);
+  }
+  .bottom-nav button.active{color:var(--gold);background:#1a2230}
+  .bottom-nav button .nav-icon{font-size:16px;line-height:1}
+}
+
 @media(max-width:360px){
   .shell{padding:8px 8px 20px}
   .brand h1{font-size:18px}
@@ -151,91 +244,174 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
 </style>
 </head>
 <body>
-<div class="shell">
-  <header>
-    <div class="brand">
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-brand">
       <span class="brand-mark">▣</span>
-      <div>
-        <h1>挖矿放置</h1>
-        <p>MINER IDLE · 竖屏像素挂机</p>
-      </div>
+      <div><b>挖矿放置</b><small>MINER IDLE</small></div>
     </div>
-    <div class="stats">
-      <div class="stat"><small>金币</small><strong id="statGold">0</strong></div>
-      <div class="stat"><small>等级</small><strong id="statLevel">Lv.1</strong></div>
-      <div class="stat"><small>镐子</small><strong id="statPick">Lv.0</strong></div>
-    </div>
-  </header>
+    <nav class="side-nav">
+      <button type="button" data-tab="mine" class="active">▣ 挖矿</button>
+      <button type="button" data-tab="map">▦ 矿区</button>
+      <button type="button" data-tab="worker">◈ 矿工</button>
+      <button type="button" data-tab="gear">⌁ 镐与灯</button>
+      <button type="button" data-tab="codex">▤ 图鉴</button>
+      <button type="button" data-tab="save">▥ 存档</button>
+    </nav>
+    <div class="side-foot">本地自动存档<br>无云存档 · 可导出 JSON</div>
+  </aside>
 
-  <main>
-    <section class="panel">
-      <div class="panel-title"><span>矿工属性</span><span id="levelText">Lv.1</span></div>
-      <div class="xpbar"><i id="xpBar"></i></div>
-      <div class="level-line"><span>经验</span><b id="xpText">0 / 40</b></div>
-      <div class="free-points"><span>可分配点数</span><b id="freePoints">0</b></div>
-      <div class="attr-list">
-        <div class="attr-row"><span class="attr-name">力量</span><b class="attr-val" id="attrStrength">0</b><small class="attr-fx" id="fxStrength">产量 +0</small><button class="plus" type="button" data-attr="strength" aria-label="加力量">+</button></div>
-        <div class="attr-row"><span class="attr-name">智力</span><b class="attr-val" id="attrIntelligence">0</b><small class="attr-fx" id="fxIntelligence">经验 +0%</small><button class="plus" type="button" data-attr="intelligence" aria-label="加智力">+</button></div>
-        <div class="attr-row"><span class="attr-name">运气</span><b class="attr-val" id="attrLuck">0</b><small class="attr-fx" id="fxLuck">稀有 +0%</small><button class="plus" type="button" data-attr="luck" aria-label="加运气">+</button></div>
-        <div class="attr-row"><span class="attr-name">耐力</span><b class="attr-val" id="attrEndurance">0</b><small class="attr-fx" id="fxEndurance">速度 +0%</small><button class="plus" type="button" data-attr="endurance" aria-label="加耐力">+</button></div>
+  <div class="content">
+    <header class="topbar">
+      <div class="player">
+        <div class="avatar">矿</div>
+        <div class="player-copy">
+          <div class="player-name">矿工<span id="topTitle">新手矿工</span></div>
+          <div class="player-sub">LV <b id="statLevel">Lv.1</b> · 本机存档</div>
+        </div>
       </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-title"><span>矿区</span><span id="mapNow">B1 浅层矿洞</span></div>
-      <div class="map-list" id="mapList"></div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-title"><span id="mineTitle">B1 浅层矿洞</span><span id="mineSpeed">1.50 秒/次</span></div>
-      <div class="mine-meta">
-        <span>产量 <b id="mineYield">1</b> 块/镐</span>
-        <span>稀有加成 <b id="mineLuck">0%</b></span>
-        <span>矿石 <b id="mineOres">煤 / 铜 / 铁</b></span>
+      <div class="resources">
+        <span>金币<b id="statGold">0</b></span>
+        <span>镐子<b id="statPick">Lv.0</b></span>
+        <span>矿石<b id="topOre">0</b></span>
       </div>
-      <div class="actions">
-        <button id="mineBtn">挖矿</button>
-        <button id="autoBtn" class="secondary">自动挖矿：关</button>
-      </div>
-    </section>
+    </header>
 
-    <section class="panel">
-      <div class="panel-title"><span>背包</span><span id="invValue">0 金币</span></div>
-      <div class="inv-list" id="invList"></div>
-      <div class="actions">
-        <button id="sellBtn">全部卖出</button>
-        <label class="check"><input id="autoSell" type="checkbox"> 自动卖矿</label>
-      </div>
-    </section>
+    <main class="pages">
+      <section class="page active" id="page-mine">
+        <div class="hero">
+          <div class="mine-art" id="mineArt">
+            <div class="tunnel"></div>
+            <i class="ore-glint" style="--ore:#5c6270;left:13%;top:26%"></i>
+            <i class="ore-glint" style="--ore:#b87333;left:78%;top:31%;animation-delay:.45s"></i>
+            <i class="ore-glint" style="--ore:#9aa4b2;left:22%;top:62%;animation-delay:.9s"></i>
+            <i class="ore-glint" style="--ore:#d8e2ea;left:70%;top:67%;animation-delay:1.3s"></i>
+            <i class="ore-glint" style="--ore:#f2c14e;left:47%;top:18%;animation-delay:1.7s"></i>
+            <div class="hero-caption" id="artCaption">B1 浅层矿洞</div>
+          </div>
+          <div class="hero-info">
+            <h2 id="mineTitle">B1 浅层矿洞</h2>
+            <div class="sub" id="mineOres">煤 / 铜 / 铁</div>
+            <div class="hero-stats">
+              <div><small>速度</small><b id="mineSpeed">1.50 秒/次</b></div>
+              <div><small>产量</small><b id="mineYield">1 块/镐</b></div>
+              <div><small>稀有加成</small><b id="mineLuck">0%</b></div>
+              <div><small>矿灯</small><b id="heroLamp">油灯</b></div>
+            </div>
+            <div class="cast-track"><i id="castFill"></i></div>
+            <div class="last-drop" id="lastDrop">还没有挖到矿石</div>
+            <div class="actions">
+              <button id="mineBtn">开始挖矿</button>
+              <button id="autoBtn" class="secondary">自动挖矿：关</button>
+            </div>
+            <div class="quick-links">
+              <button type="button" class="secondary" data-tab="gear">更换镐 / 灯</button>
+              <button type="button" class="secondary" data-tab="map">切换矿区</button>
+            </div>
+          </div>
+        </div>
 
-    <section class="panel">
-      <div class="panel-title"><span>镐子</span><span id="pickInfo">木镐</span></div>
-      <div class="pick-list" id="pickList"></div>
-      <button id="upgradeBtn" class="wide">升级镐子</button>
-    </section>
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-title"><span>背包</span><span id="invValue">0 金币</span></div>
+            <div class="inv-list" id="invList"></div>
+            <div class="actions">
+              <button id="sellBtn">全部卖出</button>
+              <label class="check"><input id="autoSell" type="checkbox"> 自动卖矿</label>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><span>矿工档案</span><span>本机</span></div>
+            <div class="hero-stats">
+              <div><small>总挖掘</small><b id="totalMined">0 块</b></div>
+              <div><small>游戏时间</small><b id="playtime">0 分钟</b></div>
+              <div><small>当前矿区</small><b id="mapNow">B1 浅层矿洞</b></div>
+              <div><small>下个矿区</small><b id="nextMap">Lv.5 解锁</b></div>
+            </div>
+            <p class="note">矿石价值固定，深层矿区会出现更高价值的矿种。</p>
+          </section>
+        </div>
+      </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>矿灯</span><span id="lampInfo">油灯</span></div>
-      <div class="lamp-list" id="lampList"></div>
-      <div class="actions">
-        <button id="refillBtn" class="secondary">补充灯油</button>
-        <label class="check"><input id="autoRefill" type="checkbox"> 自动补充</label>
-      </div>
-    </section>
+      <section class="page" id="page-map">
+        <section class="panel">
+          <div class="panel-title"><span>矿区</span><span id="mapNow2">B1 浅层矿洞</span></div>
+          <div class="map-list" id="mapList"></div>
+          <p class="note">矿区按等级解锁；切换已解锁矿区不会重置进度。</p>
+        </section>
+      </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>存档</span><span id="saveStatus">本地自动保存</span></div>
-      <div class="actions">
-        <button id="exportBtn" class="secondary">导出存档</button>
-        <label class="file-btn">导入<input id="importFile" type="file" accept=".json,application/json"></label>
-        <button id="resetBtn" class="danger">重置</button>
-      </div>
-      <p class="note">无云存档。换设备或清浏览器前，请先导出 JSON。</p>
-    </section>
+      <section class="page" id="page-worker">
+        <section class="panel">
+          <div class="panel-title"><span>矿工属性</span><span id="levelText">Lv.1</span></div>
+          <div class="xpbar"><i id="xpBar"></i></div>
+          <div class="level-line"><span>经验</span><b id="xpText">0 / 40</b></div>
+          <div class="free-points"><span>可分配点数</span><b id="freePoints">0</b></div>
+          <div class="attr-list">
+            <div class="attr-row"><span class="attr-name">力量</span><b class="attr-val" id="attrStrength">0</b><small class="attr-fx" id="fxStrength">产量 +0</small><button class="plus" type="button" data-attr="strength" aria-label="加力量">+</button></div>
+            <div class="attr-row"><span class="attr-name">智力</span><b class="attr-val" id="attrIntelligence">0</b><small class="attr-fx" id="fxIntelligence">经验 +0%</small><button class="plus" type="button" data-attr="intelligence" aria-label="加智力">+</button></div>
+            <div class="attr-row"><span class="attr-name">运气</span><b class="attr-val" id="attrLuck">0</b><small class="attr-fx" id="fxLuck">稀有 +0%</small><button class="plus" type="button" data-attr="luck" aria-label="加运气">+</button></div>
+            <div class="attr-row"><span class="attr-name">耐力</span><b class="attr-val" id="attrEndurance">0</b><small class="attr-fx" id="fxEndurance">速度 +0%</small><button class="plus" type="button" data-attr="endurance" aria-label="加耐力">+</button></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><span>档案</span><span>统计</span></div>
+          <div class="hero-stats">
+            <div><small>总挖掘</small><b id="totalMined2">0 块</b></div>
+            <div><small>游戏时间</small><b id="playtime2">0 分钟</b></div>
+            <div><small>当前等级</small><b id="levelText2">Lv.1</b></div>
+            <div><small>当前矿区</small><b id="mapNow3">B1 浅层矿洞</b></div>
+          </div>
+        </section>
+      </section>
 
-    <footer>总挖掘 <span id="totalMined">0</span> 块 · 游戏时间 <span id="playtime">0 分钟</span></footer>
-  </main>
+      <section class="page" id="page-gear">
+        <section class="panel">
+          <div class="panel-title"><span>镐子</span><span id="pickInfo">木镐</span></div>
+          <div class="pick-list" id="pickList"></div>
+          <button id="upgradeBtn" class="wide">升级镐子</button>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><span>矿灯</span><span id="lampInfo">油灯</span></div>
+          <div class="lamp-list" id="lampList"></div>
+          <div class="actions">
+            <button id="refillBtn" class="secondary">补充灯油</button>
+            <label class="check"><input id="autoRefill" type="checkbox"> 自动补充</label>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-codex">
+        <section class="panel">
+          <div class="panel-title"><span>矿物图鉴</span><span id="codexCount">0 / 6</span></div>
+          <div class="codex-list" id="codexList"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-save">
+        <section class="panel">
+          <div class="panel-title"><span>存档</span><span id="saveStatus">本地自动保存</span></div>
+          <div class="actions">
+            <button id="exportBtn" class="secondary">导出存档</button>
+            <label class="file-btn">导入<input id="importFile" type="file" accept=".json,application/json"></label>
+            <button id="resetBtn" class="danger">重置</button>
+          </div>
+          <p class="note">无云存档。换设备或清浏览器前，请先导出 JSON。</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" data-tab="mine" class="active"><span class="nav-icon">▣</span>挖矿</button>
+      <button type="button" data-tab="map"><span class="nav-icon">▦</span>矿区</button>
+      <button type="button" data-tab="worker"><span class="nav-icon">◈</span>矿工</button>
+      <button type="button" data-tab="gear"><span class="nav-icon">⌁</span>镐灯</button>
+      <button type="button" data-tab="codex"><span class="nav-icon">▤</span>图鉴</button>
+      <button type="button" data-tab="save"><span class="nav-icon">▥</span>存档</button>
+    </nav>
+  </div>
 </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -285,6 +461,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
   let toastTimer = null;
   let pendingOffline = '';
   let lastSaveText = '';
+  let activeTab = 'mine';
 
   const fmt = n => Math.floor(Number(n) || 0).toLocaleString('zh-CN');
   const clampInt = (n, min, max) => Math.min(max, Math.max(min, Math.floor(Number(n) || 0)));
@@ -305,6 +482,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       autoRefill: false,
       map: 0,
       totalMined: 0,
+      minedByOre: {},
+      recent: [],
       inv: {},
       auto: false,
       autoSell: false,
@@ -342,6 +521,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       silver: clampInt(raw.lampFuel && raw.lampFuel.silver, 0, 100),
       crystal: clampInt(raw.lampFuel && raw.lampFuel.crystal, 0, 100)
     };
+    const minedByOre = {};
+    for (const id of Object.keys(ORES)) minedByOre[id] = clampInt(raw.minedByOre && raw.minedByOre[id], 0, 1e15);
+    const recent = Array.isArray(raw.recent)
+      ? raw.recent.filter(x => x && ORES[x.id]).slice(0, 8).map(x => ({
+          id: x.id,
+          n: Math.max(1, Math.floor(Number(x.n) || 1)),
+          xp: Math.max(0, Math.floor(Number(x.xp) || 0)),
+          at: Number(x.at) || Date.now()
+        }))
+      : [];
 
     return {
       v: SAVE_VERSION,
@@ -358,6 +547,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       autoRefill: !!raw.autoRefill,
       map,
       totalMined: Math.max(0, Math.floor(Number(raw.totalMined) || 0)),
+      minedByOre,
+      recent,
       inv,
       auto: !!raw.auto,
       autoSell: !!raw.autoSell,
@@ -485,6 +676,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       const id = weightedPick(map.pool, st, lamp);
       const n = yieldPer(st, lamp);
       gain[id] = (gain[id] || 0) + n;
+      st.minedByOre[id] = (st.minedByOre[id] || 0) + n;
       qty += n;
       xp += (ORES[id]?.xp || 0) * n * xpMult(st, lamp);
     }
@@ -549,6 +741,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     $('statGold').textContent = fmt(S.gold);
     $('statLevel').textContent = 'Lv.' + S.level;
     $('statPick').textContent = 'Lv.' + S.pickaxe;
+
+    const rank = S.level >= 50 ? '地心矿工' :
+      S.level >= 35 ? '矿脉大师' :
+      S.level >= 22 ? '深层矿工' :
+      S.level >= 12 ? '矿脉技师' :
+      S.level >= 5 ? '矿脉学徒' : '新手矿工';
+    $('topTitle').textContent = rank;
+    $('topOre').textContent = fmt(Object.values(S.inv).reduce((a, b) => a + (Number(b) || 0), 0));
+    $('artCaption').textContent = map.name;
+    $('mapNow2').textContent = map.name;
+    $('mapNow3').textContent = map.name;
+    $('levelText2').textContent = `Lv.${S.level}`;
+    $('totalMined2').textContent = fmt(S.totalMined) + ' 块';
+    $('playtime2').textContent = playtimeText(S.playtime);
+    $('heroLamp').textContent = activeLamp(S).name;
+    const nextMap = MAPS.find(m => m.unlock > S.level);
+    $('nextMap').textContent = nextMap ? `Lv.${nextMap.unlock} 解锁` : '已全部解锁';
 
     $('levelText').textContent = `Lv.${S.level}`;
     $('xpText').textContent = `${fmt(S.xp)} / ${fmt(need)}`;
@@ -622,9 +831,46 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     $('refillBtn').disabled = lamp.max <= 0 || fuel >= lamp.max || S.gold < lamp.refill;
     $('autoRefill').checked = S.autoRefill;
 
+    const fill = $('castFill');
+    if (fill && !mining) { fill.style.transition = 'none'; fill.style.width = '0%'; }
+    $('mineArt').classList.toggle('digging', mining);
+
+    const recent = S.recent && S.recent[0];
+    if (recent && ORES[recent.id]) {
+      $('lastDrop').innerHTML = `<span class="ore-chip" style="--c:${ORES[recent.id].color}"></span><span>最近挖到 <b>${ORES[recent.id].name} ×${fmt(recent.n)}</b> · +${fmt(recent.xp)} 经验</span>`;
+    } else {
+      $('lastDrop').textContent = '还没有挖到矿石';
+    }
+    renderCodex();
+
     $('saveStatus').textContent = lastSaveText || '本地自动保存';
     $('totalMined').textContent = fmt(S.totalMined);
     $('playtime').textContent = playtimeText(S.playtime);
+  }
+
+  function renderCodex() {
+    if (!S) return;
+    const ids = Object.keys(ORES);
+    const found = ids.filter(id => (S.minedByOre[id] || 0) > 0).length;
+    const max = Math.max(1, ...ids.map(id => S.minedByOre[id] || 0));
+    $('codexCount').textContent = `${found} / ${ids.length}`;
+    $('codexList').innerHTML = ids.map(id => {
+      const o = ORES[id];
+      const n = S.minedByOre[id] || 0;
+      return `<div class="codex-row"><span class="ore-chip" style="--c:${o.color}"></span><span>${o.name}<small>价值 ${o.value} · 经验 ${o.xp}</small></span><span><span class="bar"><i style="width:${Math.min(100, n / max * 100)}%"></i></span><small>已挖 ${fmt(n)}</small></span><b>${n ? '已发现' : '未发现'}</b></div>`;
+    }).join('');
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.toggle('active', p.id === 'page-' + tab);
+    });
+    document.querySelectorAll('.side-nav [data-tab], .bottom-nav [data-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    if (tab === 'codex') renderCodex();
+    window.scrollTo(0, 0);
   }
 
   function startMine() {
@@ -632,6 +878,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
     maybeAutoRefill(S);
     mining = true;
     render();
+    const ms = mineTimeMs(S);
+    const fill = $('castFill');
+    if (fill) {
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      requestAnimationFrame(() => {
+        fill.style.transition = `width ${ms}ms linear`;
+        fill.style.width = '100%';
+      });
+    }
     mineTimer = setTimeout(() => {
       mineTimer = null;
       mining = false;
@@ -640,9 +896,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       const lamp = activeLamp(S);
       const ore = weightedPick(map.pool, S, lamp);
       const n = yieldPer(S, lamp);
-      const xp = (ORES[ore]?.xp || 0) * n * xpMult(S, lamp);
       S.inv[ore] = (S.inv[ore] || 0) + n;
+      S.minedByOre[ore] = (S.minedByOre[ore] || 0) + n;
       S.totalMined += n;
+      const xp = (ORES[ore]?.xp || 0) * n * xpMult(S, lamp);
+      S.recent.unshift({ id: ore, n, xp, at: Date.now() });
+      if (S.recent.length > 8) S.recent.length = 8;
       if (lamp.max > 0) {
         const left = S.lampFuel[lamp.id] || 0;
         if (left > 0) S.lampFuel[lamp.id] = left - 1;
@@ -657,7 +916,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
         toast(`+${n} ${ORES[ore].name} · +${fmt(xp)} 经验${sold ? ` · 卖矿 +${fmt(sold)}` : ''}`);
       }
       if (S.auto) startMine();
-    }, mineTimeMs(S));
+    }, ms);
   }
 
   function sellAll() {
@@ -827,12 +1086,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 0;lette
       e.target.value = '';
     });
     $('resetBtn').addEventListener('click', resetGame);
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
   }
 
   function boot() {
     S = loadState();
     bind();
     render();
+    setTab(activeTab);
     save();
     if (pendingOffline) {
       setTimeout(() => toast(pendingOffline), 300);
